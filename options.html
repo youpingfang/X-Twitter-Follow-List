@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>X Follow List 设置</title>
+    <link rel="stylesheet" href="options.css">
+  </head>
+  <body>
+    <main class="page">
+      <h1>设置</h1>
+
+      <section class="panel">
+        <label class="field">
+          <span>关注间隔</span>
+          <select id="delay">
+            <option value="500">0.5 秒</option>
+            <option value="1000">1 秒</option>
+            <option value="2000">2 秒</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>每天最多新关注人数</span>
+          <input id="dailyLimit" type="number" min="1" max="500" step="1">
+        </label>
+
+        <div class="quota">
+          <span>今日已新关注</span>
+          <strong id="todayCount">读取中</strong>
+        </div>
+
+        <div class="quota">
+          <span>已添加用户</span>
+          <strong id="historyCount">读取中</strong>
+        </div>
+
+        <div class="actions">
+          <button id="save" class="primary" type="button">保存设置</button>
+          <button id="resetToday" type="button">重置今日计数</button>
+        </div>
+
+        <p id="message" aria-live="polite"></p>
+      </section>
+    </main>
+    <script src="options.js"></script>
+  </body>
+</html>

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>X Follow List</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main class="shell">
+      <header class="header">
+        <div>
+          <h1>X Follow List</h1>
+          <p>粘贴用户名，用逗号、换行或空格分隔。</p>
+        </div>
+        <button id="settings" class="icon-button" type="button" title="设置">设置</button>
+      </header>
+
+      <label class="field">
+        <span>用户列表</span>
+        <textarea id="users" spellcheck="false" placeholder="@openai, elonmusk, nasa"></textarea>
+      </label>
+
+      <section class="controls">
+        <button id="start" class="primary" type="button">开始关注</button>
+        <button id="stop" type="button">停止</button>
+      </section>
+
+      <section class="status" aria-live="polite">
+        <div class="status-row">
+          <span>状态</span>
+          <strong id="state">空闲</strong>
+        </div>
+        <div class="progress">
+          <div id="bar"></div>
+        </div>
+        <p id="detail">等待输入用户列表。</p>
+        <p id="quota">今日额度：读取中</p>
+      </section>
+
+      <ol id="results" class="results"></ol>
+
+      <section class="history">
+        <div class="history-head">
+          <strong>已添加列表</strong>
+          <button id="clearHistory" type="button">清空</button>
+        </div>
+        <ul id="historyList"></ul>
+      </section>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>
