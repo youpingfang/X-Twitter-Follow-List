@@ -28,8 +28,14 @@ function extractProfileUser() {
 async function followProfile(user) {
   await waitForSettledPage();
 
+  const openedProfile = await clickViewProfilePrompt();
+  if (openedProfile) {
+    await waitForSettledPage();
+    await delay(1000);
+  }
+
   if (isUnavailableProfile()) {
-    return { status: "failed", message: "页面不可用或用户不存在" };
+    return { status: "failed", message: "用户不存在、账号被冻结，或页面不可用" };
   }
 
   if (findFollowingButton(user)) {
@@ -38,7 +44,7 @@ async function followProfile(user) {
 
   const followButton = await waitForFollowButton(user, 15000);
   if (!followButton) {
-    return { status: "failed", message: "没有找到关注按钮，可能已关注、被限制或页面结构变化" };
+    return { status: "failed", message: "没有找到关注按钮，未关注成功；可能是私密账号、页面受限或页面结构变化" };
   }
 
   followButton.scrollIntoView({ block: "center", inline: "center" });
@@ -51,6 +57,16 @@ async function followProfile(user) {
   }
 
   return { status: "followed", message: "已点击按钮，请留意是否出现额外确认" };
+}
+
+async function clickViewProfilePrompt() {
+  const button = await waitForViewProfileButton(7000);
+  if (!button) return false;
+
+  button.scrollIntoView({ block: "center", inline: "center" });
+  await delay(250);
+  button.click();
+  return true;
 }
 
 function waitForSettledPage() {
@@ -82,6 +98,32 @@ async function waitForFollowButton(user, timeoutMs) {
   }
 
   return null;
+}
+
+async function waitForViewProfileButton(timeoutMs) {
+  const started = Date.now();
+
+  while (Date.now() - started < timeoutMs) {
+    const button = findViewProfileButton();
+    if (button) return button;
+    await delay(400);
+  }
+
+  return null;
+}
+
+function findViewProfileButton() {
+  return [...document.querySelectorAll('button, [role="button"], a')].filter(isVisible).find((button) => {
+    const label = normalizedText(button.getAttribute("aria-label") || button.textContent || "");
+    return (
+      label === "yes, view profile" ||
+      label.includes("yes, view profile") ||
+      label.includes("view profile") ||
+      label.includes("查看个人资料") ||
+      label.includes("查看个人主页") ||
+      label.includes("查看资料")
+    );
+  });
 }
 
 function findFollowButton(user) {
@@ -125,6 +167,7 @@ function isUnavailableProfile() {
   return [
     "this account doesn't exist",
     "account suspended",
+    "account withheld",
     "these posts are protected",
     "此账号不存在",
     "账号已被冻结",
